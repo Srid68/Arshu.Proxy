@@ -1,0 +1,56 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Run C# Web API",
+      "type": "shell",
+      "command": "sudo dotnet run",
+      "options": { "cwd": "${workspaceFolder}/csharp" },
+      "problemMatcher": "$msCompile"
+    },
+    {
+      "label": "Run Rust Web API",
+      "type": "shell",
+      "command": "source $HOME/.cargo/env && CARGO_TARGET_DIR=/tmp/rust-target cargo run",
+      "options": { "cwd": "${workspaceFolder}/rust" },
+      "problemMatcher": "$rustc"
+    },
+    {
+      "label": "Run Go Web API",
+      "type": "shell",
+      "command": "go run .",
+      "options": { "cwd": "${workspaceFolder}/go" },
+      "problemMatcher": "$go"
+    },
+    {
+      "label": "Run Node.js Web API",
+      "type": "shell",
+      "command": "node index.js",
+      "options": { "cwd": "${workspaceFolder}/nodejs" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Run PHP Web API",
+      "type": "shell",
+      "command": "php -S localhost:8000 index.php",
+      "options": { "cwd": "${workspaceFolder}/php" },
+      "problemMatcher": []
+    },
+    {
+      "label": "Build C# Web API",
+      "type": "shell",
+      "command": "sudo dotnet build",
+      "options": { "cwd": "${workspaceFolder}/csharp" },
+      "problemMatcher": "$msCompile",
+      "group": "build"
+    },
+    {
+      "label": "Build Rust Web API",
+      "type": "shell",
+      "command": "source $HOME/.cargo/env && CARGO_TARGET_DIR=/tmp/rust-target cargo build",
+      "options": { "cwd": "${workspaceFolder}/rust" },
+      "problemMatcher": "$rustc",
+      "group": "build"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Run Go Web API",
+			"type": "shell",
+			"command": "go run main.go",
+			"problemMatcher": [
+				"$go"
+			],
+			"group": "build"
+		}
+	]
+}

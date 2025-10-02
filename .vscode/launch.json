@@ -1,0 +1,76 @@
+{
+  "version": "0.2.0",
+  "compounds": [
+    {
+      "name": "All Polyglot APIs",
+      "configurations": [
+        "C# Web API",
+        "Rust Web API",
+        "Go Web API",
+        "Node.js Web API",
+        "PHP Web API"
+      ]
+    }
+  ],
+  "configurations": [
+    {
+      "name": "C# Web API",
+      "type": "coreclr",
+      "request": "launch",
+      "preLaunchTask": "Build C# Web API",
+      "program": "${workspaceFolder}/csharp/bin/Debug/net9.0/csharp.dll",
+      "cwd": "${workspaceFolder}/csharp",
+      "launchBrowser": {
+        "enabled": true,
+        "args": "http://localhost:5000",
+        "windows": {
+          "command": "cmd.exe",
+          "args": "/C start http://localhost:5000"
+        }
+      },
+      "env": {
+        "ASPNETCORE_ENVIRONMENT": "Development"
+      },
+      "console": "internalConsole"
+    },
+    {
+      "name": "Rust Web API",
+      "type": "lldb",
+      "request": "launch",
+      "program": "/tmp/rust-target/debug/rust",
+      "args": [],
+      "cwd": "${workspaceFolder}/rust",
+      "preLaunchTask": "Build Rust Web API"
+    },
+    {
+      "name": "Go Web API",
+      "type": "go",
+      "request": "launch",
+      "program": "${workspaceFolder}/go",
+      "cwd": "${workspaceFolder}/go",
+      "env": {
+        "PATH": "/usr/local/go/bin:/home/vscode/go/bin:${env:PATH}"
+      },
+      "args": []
+    },
+    {
+      "name": "Node.js Web API",
+      "type": "node",
+      "request": "launch",
+      "program": "${workspaceFolder}/nodejs/index.js",
+      "cwd": "${workspaceFolder}/nodejs",
+      "runtimeArgs": ["--nolazy"],
+      "env": {},
+      "console": "integratedTerminal",
+      "internalConsoleOptions": "neverOpen"
+    },
+    {
+      "name": "PHP Web API",
+      "type": "php",
+      "request": "launch",
+      "preLaunchTask": "Run PHP Web API",
+      "program": "${workspaceFolder}/php/index.php",
+      "cwd": "${workspaceFolder}/php"
+    }
+  ]
+}
